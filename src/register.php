@@ -151,7 +151,9 @@ if (!function_exists('register_virtual_fields')) {
               // Per-request memoization without mutating WP_Post objects (avoids object-cache leaks).
               static $restValueCache = [];
               $postId = $postObj->ID ?? null;
-              $cacheKey = $postId ? ($postId . ':' . $fieldName) : null;
+              $site = function_exists('get_current_blog_id') ? get_current_blog_id() : 1;
+              $viewer = function_exists('get_current_user_id') ? get_current_user_id() : 0;
+              $cacheKey = $postId ? "$site:$viewer:$postId:$fieldName" : null;
               if ($cacheKey && array_key_exists($cacheKey, $restValueCache)) {
                 return $restValueCache[$cacheKey];
               }

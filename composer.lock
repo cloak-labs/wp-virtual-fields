@@ -4,27 +4,30 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "dbd3a12fdf60495937455adfcd167442",
+    "content-hash": "196180688673273f8126ba37bb130be9",
     "packages": [
         {
             "name": "cloakwp/core",
-            "version": "0.0.3",
+            "version": "dev-main",
             "source": {
                 "type": "git",
                 "url": "https://github.com/cloak-labs/cloakwp-core.git",
-                "reference": "48df417e557be8394b42acd653f5803d5697348b"
+                "reference": "d2fdf1b93622a7fca96be3bfb2508267773f1587"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/cloak-labs/cloakwp-core/zipball/48df417e557be8394b42acd653f5803d5697348b",
-                "reference": "48df417e557be8394b42acd653f5803d5697348b",
+                "url": "https://api.github.com/repos/cloak-labs/cloakwp-core/zipball/d2fdf1b93622a7fca96be3bfb2508267773f1587",
+                "reference": "d2fdf1b93622a7fca96be3bfb2508267773f1587",
                 "shasum": ""
             },
             "require": {
-                "composer/installers": "^2.2",
                 "myclabs/deep-copy": "^1.11",
-                "snicco/better-wp-api": "^1.9"
+                "php": ">=8.2"
             },
+            "require-dev": {
+                "phpunit/phpunit": "^11.0 || ^12.0"
+            },
+            "default-branch": true,
             "type": "library",
             "autoload": {
                 "psr-4": {
@@ -38,22 +41,22 @@
             "description": "A set of OOP abstractions around WordPress core to improve developer experience.",
             "support": {
                 "issues": "https://github.com/cloak-labs/cloakwp-core/issues",
-                "source": "https://github.com/cloak-labs/cloakwp-core/tree/v0.0.3"
+                "source": "https://github.com/cloak-labs/cloakwp-core/tree/main"
             },
-            "time": "2024-10-02T23:27:40+00:00"
+            "time": "2026-10-13T22:32:00+00:00"
         },
         {
             "name": "composer/installers",
-            "version": "v2.3.0",
+            "version": "v2.4.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/composer/installers.git",
-                "reference": "12fb2dfe5e16183de69e784a7b84046c43d97e8e"
+                "reference": "d4ed731e9e1a7c13de31273d536a718f3dffcb16"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/composer/installers/zipball/12fb2dfe5e16183de69e784a7b84046c43d97e8e",
-                "reference": "12fb2dfe5e16183de69e784a7b84046c43d97e8e",
+                "url": "https://api.github.com/repos/composer/installers/zipball/d4ed731e9e1a7c13de31273d536a718f3dffcb16",
+                "reference": "d4ed731e9e1a7c13de31273d536a718f3dffcb16",
                 "shasum": ""
             },
             "require": {
@@ -61,12 +64,12 @@
                 "php": "^7.2 || ^8.0"
             },
             "require-dev": {
-                "composer/composer": "^1.10.27 || ^2.7",
-                "composer/semver": "^1.7.2 || ^3.4.0",
-                "phpstan/phpstan": "^1.11",
-                "phpstan/phpstan-phpunit": "^1",
-                "symfony/phpunit-bridge": "^7.1.1",
-                "symfony/process": "^5 || ^6 || ^7"
+                "composer/composer": "^1.10.27 || ^2.7.8",
+                "composer/semver": "^1.7.2 || ^3.4.2",
+                "phpstan/phpstan": "^1.11.11",
+                "phpstan/phpstan-phpunit": "^1.4",
+                "phpunit/phpunit": "^8.5.39 || ^9.6.20",
+                "symfony/process": "^5 || ^6 || ^7.1.3"
             },
             "type": "composer-plugin",
             "extra": {
@@ -93,7 +96,6 @@
                 }
             ],
             "description": "A multi-framework Composer library installer",
-            "homepage": "https://composer.github.io/installers/",
             "keywords": [
                 "Dolibarr",
                 "Eliasis",
@@ -170,7 +172,7 @@
             ],
             "support": {
                 "issues": "https://github.com/composer/installers/issues",
-                "source": "https://github.com/composer/installers/tree/v2.3.0"
+                "source": "https://github.com/composer/installers/tree/v2.4.0"
             },
             "funding": [
                 {
@@ -180,13 +182,9 @@
                 {
                     "url": "https://github.com/composer",
                     "type": "github"
-                },
-                {
-                    "url": "https://tidelift.com/funding/github/packagist/composer/composer",
-                    "type": "tidelift"
                 }
             ],
-            "time": "2024-06-24T20:46:46+00:00"
+            "time": "2026-12-14T08:57:49+00:00"
         },
         {
             "name": "myclabs/deep-copy",
@@ -247,120 +245,17 @@
                 }
             ],
             "time": "2024-06-12T14:39:25+00:00"
-        },
-        {
-            "name": "snicco/better-wp-api",
-            "version": "v1.10.1",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/snicco/better-wp-api.git",
-                "reference": "713f7ad6b82bc5f821a600afb3c1762026b38ae6"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/snicco/better-wp-api/zipball/713f7ad6b82bc5f821a600afb3c1762026b38ae6",
-                "reference": "713f7ad6b82bc5f821a600afb3c1762026b38ae6",
-                "shasum": ""
-            },
-            "require": {
-                "php": "^7.4|^8.0"
-            },
-            "conflict": {
-                "snicco/better-wp-cache": "<1.10.1",
-                "snicco/better-wp-cache-bundle": "<1.10.1",
-                "snicco/better-wp-cli": "<1.10.1",
-                "snicco/better-wp-cli-testing": "<1.10.1",
-                "snicco/better-wp-hooks": "<1.10.1",
-                "snicco/better-wp-hooks-bundle": "<1.10.1",
-                "snicco/better-wp-mail": "<1.10.1",
-                "snicco/better-wp-mail-bundle": "<1.10.1",
-                "snicco/better-wp-mail-testing": "<1.10.1",
-                "snicco/better-wpdb": "<1.10.1",
-                "snicco/better-wpdb-bundle": "<1.10.1",
-                "snicco/blade-bridge": "<1.10.1",
-                "snicco/blade-bundle": "<1.10.1",
-                "snicco/content-negotiation-middleware": "<1.10.1",
-                "snicco/debug-bundle": "<1.10.1",
-                "snicco/default-headers-middleware": "<1.10.1",
-                "snicco/eloquent": "<1.10.1",
-                "snicco/encryption-bundle": "<1.10.1",
-                "snicco/event-dispatcher": "<1.10.1",
-                "snicco/event-dispatcher-testing": "<1.10.1",
-                "snicco/guests-only-middleware": "<1.0.0",
-                "snicco/http-routing": "<1.10.1",
-                "snicco/http-routing-bundle": "<1.10.1",
-                "snicco/http-routing-testing": "<1.10.1",
-                "snicco/https-only-middleware": "<1.10.1",
-                "snicco/illuminate-container-bridge": "<1.10.1",
-                "snicco/kernel": "<1.10.1",
-                "snicco/kernel-testing": "<1.10.1",
-                "snicco/method-override-middleware": "<1.10.1",
-                "snicco/minimal-logger": "<1.10.1",
-                "snicco/must-match-route-middleware": "<1.10.1",
-                "snicco/no-robots-middleware": "<1.10.1",
-                "snicco/open-redirect-protection-middleware": "<1.10.1",
-                "snicco/payload-middleware": "<1.10.1",
-                "snicco/pimple-bridge": "<1.10.1",
-                "snicco/psr7-error-handler": "<1.10.1",
-                "snicco/redirect-middleware": "<1.10.1",
-                "snicco/session": "<1.10.1",
-                "snicco/session-bundle": "<1.10.1",
-                "snicco/session-psr16-bridge": "<1.10.1",
-                "snicco/session-testing": "<1.10.1",
-                "snicco/session-wp-bridge": "<1.10.1",
-                "snicco/share-cookies-middleware": "<1.10.1",
-                "snicco/signed-url": "<1.10.1",
-                "snicco/signed-url-psr15-bridge": "<1.10.1",
-                "snicco/signed-url-psr16-bridge": "<1.10.1",
-                "snicco/signed-url-testing": "<1.10.1",
-                "snicco/signed-url-wp-bridge": "<1.10.1",
-                "snicco/str-arr": "<1.10.1",
-                "snicco/templating": "<1.10.1",
-                "snicco/templating-bundle": "<1.10.1",
-                "snicco/testable-clock": "<1.10.1",
-                "snicco/testing-bundle": "<1.10.1",
-                "snicco/trailing-slash-middleware": "<1.10.1",
-                "snicco/wp-auth-only-middleware": "<1.10.1",
-                "snicco/wp-capability-middleware": "<1.10.1",
-                "snicco/wp-capapility-middleware": "<1.0.0",
-                "snicco/wp-guests-only-middleware": "<1.10.1",
-                "snicco/wp-nonce-middleware": "<1.10.1"
-            },
-            "require-dev": {
-                "codeception/codeception": "^4.1.29",
-                "lucatume/wp-browser": "~3.1.4",
-                "phpunit/phpunit": "^9.5.13"
-            },
-            "type": "library",
-            "autoload": {
-                "psr-4": {
-                    "Snicco\\Component\\BetterWPAPI\\": "src"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "LGPL-3.0-only"
-            ],
-            "authors": [
-                {
-                    "name": "Calvin Alkan",
-                    "email": "calvin@snicco.de"
-                }
-            ],
-            "description": "This small package tries to solve the pain point of not being able to solve to scope code that references WordPress core code.",
-            "support": {
-                "source": "https://github.com/snicco/better-wp-api/tree/v1.10.1"
-            },
-            "time": "2024-09-03T19:21:39+00:00"
         }
     ],
     "packages-dev": [],
     "aliases": [],
     "minimum-stability": "stable",
-    "stability-flags": [],
+    "stability-flags": {
+        "cloakwp/core": 20
+    },
     "prefer-stable": true,
     "prefer-lowest": false,
-    "platform": [],
-    "platform-dev": [],
-    "plugin-api-version": "2.3.0"
+    "platform": {},
+    "platform-dev": {},
+    "plugin-api-version": "2.9.0"
 }

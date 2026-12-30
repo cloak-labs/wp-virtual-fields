@@ -7,7 +7,7 @@ This is a small PHP/Composer package (intended to be used by WordPress plugin/th
 Require this package, with Composer, in the root directory of your project.
 
 ```bash
-composer require cloak-labs/wp-virtual-fields
+composer require cloakwp/virtual-fields
 ```
 
 ## What is a Virtual Field?
