@@ -31,4 +31,19 @@ foreach ([[1, 1], [2, 1], [2, 2], [1, 1]] as [$site, $viewer]) {
 if ($calls !== 3) {
   throw new RuntimeException('Returning to the original site missed its cached value.');
 }
-echo "Multisite REST values and recursion state passed.\n";
+// The same site, viewer and post can have different ACF values during a preview.
+$first = new stdClass();
+$second = new stdClass();
+$read(new WP_Post(), 'site', $first);
+$read(new WP_Post(), 'site', $first);
+$read(new WP_Post(), 'site', $second);
+$read(new WP_Post(), 'site', $first);
+if ($calls !== 5) {
+  throw new RuntimeException('Nested REST dispatches must have distinct caches.');
+}
+$weak = WeakReference::create($second);
+unset($second);
+if ($weak->get() !== null) {
+  throw new RuntimeException('Completed REST requests retained by the virtual field cache.');
+}
+echo "Multisite REST values, nested dispatches and recursion state passed.\n";

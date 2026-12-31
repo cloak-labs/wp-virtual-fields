@@ -135,7 +135,7 @@ if (!function_exists('register_virtual_fields')) {
           $postTypes,
           $fieldName,
           array(
-            'get_callback' => function ($post) use ($_field, $fieldName, $maxDepth) {
+            'get_callback' => function ($post, $key = null, $request = null) use ($_field, $fieldName, $maxDepth) {
               $postObj = Utils::asPostObject($post);
               if (!$postObj) {
                 return null;
@@ -148,8 +148,13 @@ if (!function_exists('register_virtual_fields')) {
                 return null;
               }
 
-              // Per-request memoization without mutating WP_Post objects (avoids object-cache leaks).
-              static $restValueCache = [];
+              // Multiple REST dispatches may share one PHP process but read distinct
+              // in-memory values. Release a request's entries when its object goes away.
+              static $requests;
+              $requests ??= new \WeakMap();
+              $scope = is_object($request) ? $request : $_field;
+              $requests[$scope] ??= [];
+              $restValueCache = &$requests[$scope];
               $postId = $postObj->ID ?? null;
               $site = function_exists('get_current_blog_id') ? get_current_blog_id() : 1;
               $viewer = function_exists('get_current_user_id') ? get_current_user_id() : 0;
