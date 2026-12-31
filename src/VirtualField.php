@@ -12,12 +12,19 @@ class VirtualField
   protected string $name;
   protected $value;
   protected array $excludedFrom = [];
-  protected int $recursizeIterationCount = 0;
+  /** @var array<int, int> */
+  private array $depthBySite = [];
+
+  private static function siteId(): int
+  {
+    return function_exists('get_current_blog_id') ? (int) get_current_blog_id() : 1;
+  }
+
   /** Max recursion depth for this field (add when count < this). Default 2 so most fields can go 2 layers. */
   protected int $maxRecursiveDepth = 2;
   /**
    * Per-field runtime state for the duration of a request.
-   * Keys are post IDs; values are `"processing"` or `"processed"`.
+   * Site ID maps to a set of post IDs. For each site, keys are post IDs and values are `"processing"` or `"processed"`.
    *
    * This is intended for user-land recursion prevention (e.g. dropping a relationship
    * field that points to a post ID currently being processed).
@@ -44,7 +51,7 @@ class VirtualField
   public function _recordDiscardedValue(\WP_Post $post): void
   {
     if (is_callable($this->value) && $post->ID > 0) {
-      $this->state[$post->ID] = 'processed';
+      $this->state[self::siteId()][$post->ID] = 'processed';
     }
   }
 
@@ -78,21 +85,22 @@ class VirtualField
     if (is_callable($value)) {
       $this->value = function ($post) use ($value) {
         $postObject = Utils::asPostObject($post);
+        $site = self::siteId();
         $postId = $postObject?->ID;
 
         if (is_int($postId) && $postId > 0) {
-          $this->state[$postId] = 'processing';
+          $this->state[$site][$postId] = 'processing';
         }
 
-        $this->recursizeIterationCount++;
+        $this->depthBySite[$site] = ($this->depthBySite[$site] ?? 0) + 1;
         try {
           // Preserve the original argument shape for user-land callbacks.
-          return $this->callValueCallback($value, $post, $this->state);
+          return $this->callValueCallback($value, $post, $this->state[$site] ?? []);
         } finally {
           if (is_int($postId) && $postId > 0) {
-            $this->state[$postId] = 'processed';
+            $this->state[$site][$postId] = 'processed';
           }
-          $this->recursizeIterationCount--;
+          $this->depthBySite[$site]--;
         }
       };
     } else {
@@ -107,7 +115,7 @@ class VirtualField
    */
   public function getState(): array
   {
-    return $this->state;
+    return $this->state[self::siteId()] ?? [];
   }
 
   /**
@@ -142,12 +150,12 @@ class VirtualField
   /** For internal use only. */
   public function _resetRecursiveIterationCount()
   {
-    $this->recursizeIterationCount = 0;
+    $this->depthBySite[self::siteId()] = 0;
   }
   /** For internal use only. */
   public function _getRecursiveIterationCount(): int
   {
-    return $this->recursizeIterationCount;
+    return $this->depthBySite[self::siteId()] ?? 0;
   }
 
   public function excludeFrom(array $excludeFrom): static
