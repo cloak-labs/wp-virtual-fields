@@ -179,9 +179,9 @@ if (!function_exists('register_virtual_fields')) {
     }, 1);
 
     // add virtual fields to post "revisions" REST API responses (requires different approach than above):
-    add_filter('rest_prepare_revision', function ($response, $post) use ($postTypes, $virtualFields) {
+    add_filter('rest_prepare_revision', function ($response, $post, $request = null) use ($postTypes, $virtualFields) {
       $parentPost = get_post($post->post_parent); // get the parent's post object
-      if (!in_array($parentPost->post_type, $postTypes))
+      if (!$parentPost || !in_array($parentPost->post_type, $postTypes))
         return $response;
 
       // Pre-filter virtual fields for REST revisions
@@ -197,12 +197,23 @@ if (!function_exists('register_virtual_fields')) {
       $data = $response->get_data();
       $parentPost->post_content = $post->post_content; // swap parent's content for revision's content
 
+      // Core trims the response after this hook. Avoid rendering discarded
+      // fields (including block forms) during a revision or autosave preload.
+      $requested = $request instanceof \WP_REST_Request && $request->get_method() === 'GET'
+        ? $request->get_param('_fields') : null;
+      $fields = [];
+      if (is_string($requested) || (is_array($requested) && array_filter($requested, 'is_string') === $requested)) {
+        $fields = array_map('trim', wp_parse_list($requested));
+      }
       foreach ($revisionVirtualFields as $_field) {
-        $data[$_field->getSettings()['name']] = $_field->getValue($parentPost);
+        $name = $_field->getSettings()['name'];
+        if (!$fields || rest_is_field_included($name, $fields)) {
+          $data[$name] = $_field->getValue($parentPost);
+        }
       }
 
       return rest_ensure_response($data);
-    }, 10, 2);
+    }, 10, 3);
 
     // add virtual fields to post responses via CloakWP Eloquent package
     add_filter('cloakwp/eloquent/posts', function ($posts) use ($postTypes, $virtualFields) {
